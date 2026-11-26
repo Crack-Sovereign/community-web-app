@@ -152,10 +152,13 @@
 
                                             </div>
 
-                                            <span class="fw-semibold">
-                                                <%= user.firstName || 'Unknown' %>
-                                                <%= user.lastName || '' %>
-                                            </span>
+						<a
+						    href="/user/profile/<%= user.id %>"
+						    class="fw-semibold text-decoration-none text-dark"
+						>
+						    <%= user.firstName || 'Unknown' %>
+						    <%= user.lastName || '' %>
+						</a>
 
                                         </div>
                                     </td>

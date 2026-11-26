@@ -1,3 +1,4 @@
+
 const express = require('express');
 const router = express.Router();
 
@@ -16,7 +17,10 @@ const { requireAuth } = require('../middlewares/auth.middleware');
 // UPLOAD CONFIGURATION
 // ======================================
 
+// Post cover uploads
+
 const postUploadDirectory = path.join(__dirname, '..', 'uploads', 'posts');
+
 fs.mkdirSync(postUploadDirectory, { recursive: true });
 
 const postStorage = multer.diskStorage({
@@ -29,8 +33,18 @@ const postStorage = multer.diskStorage({
     }
 });
 
-const allowedMimeTypes = ['image/jpeg', 'image/png', 'image/webp'];
-const allowedExtensions = ['.jpg', '.jpeg', '.png', '.webp'];
+const allowedMimeTypes = [
+    'image/jpeg',
+    'image/png',
+    'image/webp'
+];
+
+const allowedExtensions = [
+    '.jpg',
+    '.jpeg',
+    '.png',
+    '.webp'
+];
 
 const uploadPostCover = multer({
     storage: postStorage,
@@ -49,7 +63,9 @@ const uploadPostCover = multer({
     }
 });
 
+
 // Safely delete a post cover from uploads/posts only.
+
 const deletePostCover = async (imagePath) => {
     if (!imagePath) return;
 
@@ -70,8 +86,10 @@ const deletePostCover = async (imagePath) => {
 };
 
 
-// Profile picture upload configuration.
+// Profile picture uploads
+
 const profileUploadDirectory = path.join(__dirname, '..', 'uploads');
+
 fs.mkdirSync(profileUploadDirectory, { recursive: true });
 
 const profileStorage = multer.diskStorage({
@@ -79,9 +97,11 @@ const profileStorage = multer.diskStorage({
         cb(null, profileUploadDirectory);
     },
     filename: (req, file, cb) => {
+        const extension = path.extname(file.originalname).toLowerCase();
+
         cb(
             null,
-            `profile-${crypto.randomUUID()}${path.extname(file.originalname).toLowerCase()}`
+            `profile-${crypto.randomUUID()}${extension}`
         );
     }
 });
@@ -90,16 +110,16 @@ const uploadProfilePicture = multer({
     storage: profileStorage,
     limits: { fileSize: 5 * 1024 * 1024 },
     fileFilter: (req, file, cb) => {
-        if (!allowedMimeTypes.includes(file.mimetype)) {
-            return cb(new Error('Only JPEG, PNG and WebP images are allowed.'));
-        }
-
         const extension = path.extname(file.originalname).toLowerCase();
-        if (!allowedExtensions.includes(extension)) {
-            return cb(new Error('Only JPEG, PNG and WebP images are allowed.'));
+
+        if (
+            allowedMimeTypes.includes(file.mimetype) &&
+            allowedExtensions.includes(extension)
+        ) {
+            return cb(null, true);
         }
 
-        cb(null, true);
+        cb(new Error('Only JPEG, PNG and WebP images are allowed.'));
     }
 });
 
@@ -108,7 +128,9 @@ const uploadProfilePicture = multer({
 // POST MANAGEMENT
 // ======================================
 
+
 // GET: Display all posts belonging to the logged-in user
+
 router.get('/posts', requireAuth, async (req, res) => {
     try {
         const posts = await Post.findAll({
@@ -121,6 +143,7 @@ router.get('/posts', requireAuth, async (req, res) => {
             user: req.currentUser,
             posts
         });
+
     } catch (error) {
         console.error('Fetch posts error:', error);
         res.status(500).send('Unable to load posts.');
@@ -129,6 +152,7 @@ router.get('/posts', requireAuth, async (req, res) => {
 
 
 // GET: Display Create Post page
+
 router.get('/posts/create', requireAuth, (req, res) => {
     res.render('create-post', {
         title: 'Create Post',
@@ -138,6 +162,7 @@ router.get('/posts/create', requireAuth, (req, res) => {
 
 
 // POST: Create a new post
+
 router.post(
     '/posts/create',
     requireAuth,
@@ -166,6 +191,7 @@ router.post(
             });
 
             res.redirect('/user/posts');
+
         } catch (error) {
             console.error('Create post error:', error);
 
@@ -180,6 +206,7 @@ router.post(
 
 
 // GET: View an individual post
+
 router.get('/posts/:id', requireAuth, async (req, res) => {
     try {
         const post = await Post.findOne({
@@ -198,6 +225,7 @@ router.get('/posts/:id', requireAuth, async (req, res) => {
             user: req.currentUser,
             post
         });
+
     } catch (error) {
         console.error('View post error:', error);
         res.status(500).send('Unable to load post.');
@@ -206,6 +234,7 @@ router.get('/posts/:id', requireAuth, async (req, res) => {
 
 
 // GET: Display Edit Post page
+
 router.get('/posts/edit/:id', requireAuth, async (req, res) => {
     try {
         const post = await Post.findOne({
@@ -224,6 +253,7 @@ router.get('/posts/edit/:id', requireAuth, async (req, res) => {
             user: req.currentUser,
             post
         });
+
     } catch (error) {
         console.error('Load edit post error:', error);
         res.status(500).send('Unable to load edit page.');
@@ -232,6 +262,7 @@ router.get('/posts/edit/:id', requireAuth, async (req, res) => {
 
 
 // POST: Update an existing post
+
 router.post(
     '/posts/edit/:id',
     requireAuth,
@@ -275,12 +306,14 @@ router.post(
                 ...(newImagePath && { coverImage: newImagePath })
             });
 
-            // Delete the old image only after successful database update.
+            // Delete the old image only after a successful database update.
+
             if (newImagePath && oldImagePath) {
                 await deletePostCover(oldImagePath);
             }
 
             res.redirect(`/user/posts/${post.id}`);
+
         } catch (error) {
             console.error('Update post error:', error);
 
@@ -294,11 +327,45 @@ router.post(
 );
 
 
+// POST: Delete an existing post
+
+router.post('/posts/delete/:id', requireAuth, async (req, res) => {
+    try {
+        const post = await Post.findOne({
+            where: {
+                id: req.params.id,
+                userId: req.currentUser.id
+            }
+        });
+
+        if (!post) {
+            return res.status(404).send('Post not found.');
+        }
+
+        const coverImage = post.coverImage;
+
+        await post.destroy();
+
+        if (coverImage) {
+            await deletePostCover(coverImage);
+        }
+
+        res.redirect('/user/posts');
+
+    } catch (error) {
+        console.error('Delete post error:', error);
+        res.status(500).send('Unable to delete post.');
+    }
+});
+
+
 // ======================================
 // PROFILE MANAGEMENT
 // ======================================
 
+
 // GET: Display Edit Profile page
+
 router.get('/edit', requireAuth, (req, res) => {
     res.render('edit', {
         title: 'Edit Profile',
@@ -308,6 +375,7 @@ router.get('/edit', requireAuth, (req, res) => {
 
 
 // POST: Update Profile
+
 router.post('/edit', requireAuth, async (req, res) => {
     try {
         const { firstName, lastName, bio } = req.body;
@@ -323,6 +391,7 @@ router.post('/edit', requireAuth, async (req, res) => {
         });
 
         res.redirect('/user/profile');
+
     } catch (error) {
         console.error('Profile update error:', error);
         res.status(500).send('Unable to update profile.');
@@ -331,6 +400,7 @@ router.post('/edit', requireAuth, async (req, res) => {
 
 
 // POST: Upload Profile Picture
+
 router.post(
     '/upload',
     requireAuth,
@@ -342,11 +412,11 @@ router.post(
             }
 
             await req.currentUser.update({
-                // profile.ejs displays '/' + user.profilePicture
                 profilePicture: `uploads/${req.file.filename}`
             });
 
             res.redirect('/user/profile');
+
         } catch (error) {
             console.error('Profile upload error:', error);
 
@@ -364,40 +434,13 @@ router.post(
 );
 
 
-// POST: Delete an existing post
-router.post('/posts/delete/:id', requireAuth, async (req, res) => {
-    try {
-        const post = await Post.findOne({
-            where: {
-                id: req.params.id,
-                userId: req.currentUser.id
-            }
-        });
-
-        if (!post) {
-            return res.status(404).send('Post not found.');
-        }
-
-        const coverImage = post.coverImage;
-        await post.destroy();
-
-        if (coverImage) {
-            await deletePostCover(coverImage);
-        }
-
-        res.redirect('/user/posts');
-    } catch (error) {
-        console.error('Delete post error:', error);
-        res.status(500).send('Unable to delete post.');
-    }
-});
-
-
 // ======================================
 // PASSWORD MANAGEMENT
 // ======================================
 
+
 // GET: Display Change Password page
+
 router.get('/change-password', requireAuth, (req, res) => {
     res.render('change-password', {
         title: 'Change Password',
@@ -407,6 +450,7 @@ router.get('/change-password', requireAuth, (req, res) => {
 
 
 // POST: Change Password
+
 router.post('/change-password', requireAuth, async (req, res) => {
     try {
         const {
@@ -436,6 +480,7 @@ router.post('/change-password', requireAuth, async (req, res) => {
         });
 
         res.redirect('/user/profile');
+
     } catch (error) {
         console.error('Change password error:', error);
         res.status(500).send('Unable to change password.');
@@ -444,7 +489,46 @@ router.post('/change-password', requireAuth, async (req, res) => {
 
 
 // ======================================
-// PROFILE PAGE
+// PUBLIC USER PROFILE
+// ======================================
+
+router.get('/profile/:id', async (req, res) => {
+    try {
+        const profileUser = await User.findByPk(req.params.id, {
+            attributes: [
+                'id',
+                'firstName',
+                'lastName',
+                'role',
+                'bio',
+                'profilePicture',
+                'createdAt'
+            ]
+        });
+
+        if (!profileUser) {
+            return res.status(404).send('User not found.');
+        }
+
+        const posts = await Post.findAll({
+            where: { userId: profileUser.id },
+            order: [['createdAt', 'DESC']]
+        });
+
+        return res.render('public-profile', {
+            profileUser,
+            posts
+        });
+
+    } catch (error) {
+        console.error('Public profile error:', error);
+        return res.status(500).send('Unable to load profile.');
+    }
+});
+
+
+// ======================================
+// PRIVATE PROFILE PAGE
 // ======================================
 
 router.get('/profile', requireAuth, async (req, res) => {
@@ -459,7 +543,8 @@ router.get('/profile', requireAuth, async (req, res) => {
         return res.render('profile', {
             user: {
                 id: user.id,
-                username: `${user.firstName} ${user.lastName}`,
+                firstName: user.firstName,
+                lastName: user.lastName,
                 email: user.email,
                 role: user.role || 'User',
                 createdAt: user.createdAt,
@@ -468,6 +553,7 @@ router.get('/profile', requireAuth, async (req, res) => {
             },
             posts
         });
+
     } catch (error) {
         console.error('Profile page error:', error);
         return res.status(500).send('Server error');
@@ -475,13 +561,20 @@ router.get('/profile', requireAuth, async (req, res) => {
 });
 
 
-// Handle Multer errors for profile picture uploads.
+// ======================================
+// MULTER ERROR HANDLING
+// ======================================
+
 router.use((error, req, res, next) => {
-    if (error instanceof multer.MulterError || error.message?.includes('Only JPEG')) {
+    if (
+        error instanceof multer.MulterError ||
+        error.message?.includes('Only JPEG')
+    ) {
         return res.status(400).send(error.message);
     }
 
     next(error);
 });
+
 
 module.exports = router;
