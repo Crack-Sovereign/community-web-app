@@ -1,0 +1,104 @@
+
+<%- include('header', { title: "Register" }) %>
+
+<div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+
+                    <h3 class="text-center mb-4">Create Account</h3>
+
+                    <% if (error) { %>
+                        <div class="alert alert-danger" role="alert">
+                            <%= error %>
+                        </div>
+                    <% } %>
+
+                    <form action="/auth/register" method="POST">
+
+                        <div class="mb-3">
+                            <label for="firstname" class="form-label">
+                                First Name
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="firstname"
+                                name="firstname"
+                                placeholder="First Name"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="lastname" class="form-label">
+                                Last Name
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="lastname"
+                                name="lastname"
+                                placeholder="Last Name"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">
+                                Email address
+                            </label>
+
+                            <input
+                                type="email"
+                                class="form-control"
+                                id="email"
+                                name="email"
+                                placeholder="name@example.com"
+                                required
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">
+                                Password
+                            </label>
+
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="password"
+                                name="password"
+                                placeholder="Enter password"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">
+                            Sign Up
+                        </button>
+
+                    </form>
+
+                    <hr>
+
+                    <p class="text-center mb-0">
+                        Already have an account?
+                        <a href="/auth/login" class="text-decoration-none">
+                            Login
+                        </a>
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<%- include('footer') %>

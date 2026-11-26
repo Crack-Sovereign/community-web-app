@@ -1,0 +1,141 @@
+
+<%- include('header') %>
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+    <div class="mb-4">
+        <h1>Community Feed</h1>
+        <p class="text-muted">
+            Explore posts shared by our community.
+        </p>
+    </div>
+
+
+    <!-- Search Form -->
+    <form action="/posts" method="GET" class="mb-4">
+
+        <div class="input-group">
+
+            <input
+                type="search"
+                name="search"
+                class="form-control"
+                placeholder="Search posts by title or content..."
+                value="<%= search %>"
+                maxlength="100"
+            >
+
+            <button class="btn btn-primary" type="submit">
+                <i class="bi bi-search me-1"></i>
+                Search
+            </button>
+
+        </div>
+
+        <% if (search) { %>
+
+            <div class="mt-2">
+                <span class="text-muted">
+                    Search results for:
+                    <strong><%= search %></strong>
+                </span>
+
+                <a href="/posts" class="ms-2 text-decoration-none">
+                    Clear Search
+                </a>
+            </div>
+
+        <% } %>
+
+    </form>
+
+
+    <!-- Posts -->
+    <% if (posts.length === 0) { %>
+
+        <div class="alert alert-info">
+
+            <% if (search) { %>
+                No posts found matching your search.
+            <% } else { %>
+                No posts have been published yet.
+            <% } %>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="row">
+
+            <% posts.forEach(post => { %>
+
+                <div class="col-md-8 col-lg-7 mb-4">
+
+                    <div class="card shadow-sm">
+                        <% if (post.coverImage) { %>
+                            <img
+                                src="<%= post.coverImage %>"
+                                class="card-img-top"
+                                alt="Post cover"
+                                style="height: 260px; object-fit: cover;"
+                            >
+                        <% } %>
+                        <div class="card-body">
+
+                            <!-- Author -->
+                            <div class="d-flex justify-content-between mb-3">
+
+                                <div>
+                                    <strong>
+                                        <%= post.User
+                                            ? post.User.firstName + ' ' + post.User.lastName
+                                            : 'Unknown Author' %>
+                                    </strong>
+
+                                    <div class="text-muted small">
+                                        <%= new Date(post.createdAt).toLocaleDateString() %>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <!-- Post Title -->
+                            <h4 class="card-title">
+                                <%= post.title %>
+                            </h4>
+
+
+                            <!-- Post Content -->
+                            <p class="card-text">
+                                <%= post.content.length > 200
+                                    ? post.content.substring(0, 200) + '...'
+                                    : post.content %>
+                            </p>
+
+
+                            <!-- Read More -->
+                            <a
+                                href="/posts/<%= post.id %>"
+                                class="btn btn-primary btn-sm">
+
+                                Read More
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+<%- include('footer') %>

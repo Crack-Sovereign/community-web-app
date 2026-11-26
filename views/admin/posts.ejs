@@ -1,0 +1,98 @@
+<%- include('../header', { title: 'Manage Posts', user }) %>
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="fw-bold mb-1">Manage Posts</h2>
+            <p class="text-muted mb-0">Review and manage website posts.</p>
+        </div>
+
+        <a href="/admin" class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <div class="card shadow-sm border-0">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Created</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <% posts.forEach(post => { %>
+
+                        <tr>
+
+                            <td><%= post.id %></td>
+
+                            <td>
+                                <strong><%= post.title %></strong>
+                            </td>
+
+                            <td><%= post.authorName %></td>
+
+                            <td>
+                                <%= new Date(post.createdAt).toLocaleDateString() %>
+                            </td>
+
+                            <td>
+
+                                <form
+                                    action="/admin/posts/<%= post.id %>/delete"
+                                    method="POST"
+                                    onsubmit="return confirm('Are you sure you want to delete this post?');"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-danger"
+                                    >
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    <% }) %>
+
+                    <% if (posts.length === 0) { %>
+
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                No posts found.
+                            </td>
+                        </tr>
+
+                    <% } %>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('../footer') %>

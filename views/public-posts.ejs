@@ -1,0 +1,66 @@
+
+<%- include('header') %>
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <a href="/posts" class="text-decoration-none">
+                &larr; Back to Community Feed
+            </a>
+
+            <div class="card shadow-sm mt-3">
+
+                <div class="card-body p-4">
+
+                    <h1 class="mb-3">
+                        <%= post.title %>
+                    </h1>
+
+                    <div class="text-muted mb-4">
+
+                        <span>
+                            By
+                            <strong>
+                                <%= post.User
+                                    ? post.User.firstName + ' ' + post.User.lastName
+                                    : 'Unknown Author' %>
+                            </strong>
+                        </span>
+
+                        <span class="mx-2">|</span>
+
+                        <span>
+                            <%= new Date(post.createdAt).toLocaleString() %>
+                        </span>
+
+                    </div>
+                        <% if (post.coverImage) { %>
+                            <div class="mb-4">
+                                <img
+                                    src="<%= post.coverImage %>"
+                                    class="img-fluid rounded"
+                                    alt="Post cover"
+                                    style="width: 100%; max-height: 450px; object-fit: cover;"
+                                >
+                            </div>
+                        <% } %>
+                    <hr>
+
+                    <div class="post-content">
+                        <p style="white-space: pre-wrap;"><%= post.content %></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include('footer') %>

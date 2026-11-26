@@ -1,0 +1,222 @@
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+:root {
+    --primary-color: #4f46e5;
+    --primary-hover: #4338ca;
+    --dark-color: #1e293b;
+    --light-color: #f8fafc;
+    --text-color: #334155;
+    --muted-color: #64748b;
+    --border-color: #e2e8f0;
+    --card-radius: 14px;
+    --transition: all 0.25s ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--light-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+
+/* =========================================
+   2. NAVBAR
+========================================= */
+
+.navbar {
+    background: var(--dark-color) !important;
+    padding: 15px 0;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+}
+
+.navbar .nav-link {
+    color: #cbd5e1 !important;
+    margin-left: 12px;
+    transition: var(--transition);
+}
+
+.navbar .nav-link:hover {
+    color: #ffffff !important;
+}
+
+
+/* =========================================
+   3. BUTTONS
+========================================= */
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn {
+    border-radius: 8px;
+    padding: 9px 18px;
+    transition: var(--transition);
+}
+
+
+/* =========================================
+   4. CARDS
+========================================= */
+
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.card:hover {
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.card-header {
+    border-bottom: 1px solid var(--border-color);
+}
+
+
+/* =========================================
+   5. FORMS
+========================================= */
+
+.form-control,
+.form-select {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 11px 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+
+/* =========================================
+   6. PROFILE PAGE
+========================================= */
+
+.profile-avatar {
+    width: 110px;
+    height: 110px;
+    max-width: 110px;
+    max-height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+    border: 4px solid #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.profile-avatar-placeholder {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: bold;
+    margin: 0 auto;
+}
+
+.profile-info-label {
+    color: var(--muted-color);
+    font-size: 0.85rem;
+}
+
+.profile-info-value {
+    color: var(--dark-color);
+    font-weight: 600;
+}
+
+
+/* =========================================
+   7. PAGE HEADINGS
+========================================= */
+
+.page-title {
+    color: var(--dark-color);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.page-description {
+    color: var(--muted-color);
+}
+
+
+/* =========================================
+   8. FOOTER
+========================================= */
+
+footer {
+    background-color: var(--dark-color);
+    color: #cbd5e1;
+    padding: 22px 0;
+    margin-top: 50px;
+}
+
+footer p {
+    margin: 0;
+}
+
+
+/* =========================================
+   9. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .navbar .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+
+    .card-body {
+        padding: 20px !important;
+    }
+
+    .page-title {
+        font-size: 1.6rem;
+    }
+
+}

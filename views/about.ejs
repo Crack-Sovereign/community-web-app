@@ -1,0 +1,99 @@
+ <%- include('header', { title: 'About Us', user }) %>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <!-- Hero Section -->
+            <div class="text-center mb-5">
+                <span class="badge bg-primary mb-3">About Our Community</span>
+                <h1 class="display-5 fw-bold mb-3">A Place to Share, Connect & Grow</h1>
+                <p class="lead text-muted">
+                    Welcome to My Community — a platform where people can
+                    share their ideas, publish their thoughts, and connect
+                    through meaningful conversations.
+                </p>
+            </div>
+
+            <!-- About Section -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-md-5">
+                    <h2 class="h3 fw-bold mb-3">Who We Are</h2>
+                    <p class="text-muted mb-0">
+                        My Community is a simple and welcoming space designed
+                        for people who enjoy sharing knowledge, expressing
+                        ideas, and learning from one another.
+                        Whether you want to publish an article, share an
+                        experience, or explore what others have written,
+                        you are welcome here.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <h2 class="h3 fw-bold text-center mb-4">What You Can Do</h2>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4 text-center">
+                            <i class="bi bi-pencil-square fs-1 text-primary mb-3"></i>
+                            <h3 class="h5 fw-bold">Share Your Ideas</h3>
+                            <p class="text-muted mb-0">
+                                Create posts and share your thoughts with the community.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4 text-center">
+                            <i class="bi bi-people fs-1 text-success mb-3"></i>
+                            <h3 class="h5 fw-bold">Connect</h3>
+                            <p class="text-muted mb-0">
+                                Discover other members and explore their contributions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body p-4 text-center">
+                            <i class="bi bi-lightbulb fs-1 text-warning mb-3"></i>
+                            <h3 class="h5 fw-bold">Learn & Grow</h3>
+                            <p class="text-muted mb-0">
+                                Explore different perspectives and learn from shared experiences.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Join Section -->
+            <div class="bg-dark text-white rounded-4 p-4 p-md-5 text-center">
+                <h2 class="fw-bold mb-3">Become Part of Our Community</h2>
+                <p class="text-white-50 mb-4">
+                    Have something to share? Join us and start contributing today.
+                </p>
+
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <a href="/posts" class="btn btn-primary btn-lg">
+                        Explore Community
+                    </a>
+                <% } else { %>
+                    <a href="/auth/register" class="btn btn-primary btn-lg">
+                        Get Started
+                    </a>
+                    <a href="/auth/login" class="btn btn-outline-light btn-lg ms-2">
+                        Login
+                    </a>
+                <% } %>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<%- include('footer') %>

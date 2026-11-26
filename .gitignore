@@ -1,0 +1,6 @@
+node_modules/
+uploads/
+.env
+*.log
+package.json.bak
+packages.microsoft.gpg
